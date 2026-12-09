@@ -1,0 +1,37 @@
+{
+  "name": "untracked-file-highlighter",
+  "displayName": "Untracked File Highlighter",
+  "description": "Highlight every line of untracked Git files in the editable code editor.",
+  "version": "1.0.0",
+  "publisher": "local-tools",
+  "license": "MIT",
+  "engines": { "vscode": "^1.100.0" },
+  "categories": ["SCM Providers", "Other"],
+  "activationEvents": ["onStartupFinished"],
+  "extensionKind": ["workspace"],
+  "main": "./extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Untracked File Highlighter",
+      "properties": {
+        "untrackedFileHighlighter.enabled": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "description": "Highlight every line of files reported as untracked by Git."
+        },
+        "untrackedFileHighlighter.backgroundColor": {
+          "type": "string",
+          "default": "#2ea04326",
+          "format": "color",
+          "scope": "window",
+          "description": "Whole-line background color. Use an eight-digit hex color for transparency."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "package": "npx --yes --package=@vscode/vsce@3.6.2 vsce package --no-dependencies --allow-missing-repository"
+  }
+}
